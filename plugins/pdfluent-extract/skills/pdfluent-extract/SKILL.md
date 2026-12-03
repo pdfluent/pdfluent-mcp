@@ -46,6 +46,11 @@ chat.
   it is encrypted) first, then pick the quality.
 - **Scanned pages**: `extract_markdown` with `options.quality` set to `auto`.
 
+`ai_classify`, `ai_query`, `ai_summarize` and `extract_schema` pass document
+content to a language model on Google Cloud Vertex AI, called by PDFluent
+(Innovation Trigger B.V.); the model writes the answer. Tell the user before
+using them. <!-- B121 -->
+
 Tools that only read declare `readOnlyHint: true`. Ask the user before calling
 a tool that spends a large number of credits.
 

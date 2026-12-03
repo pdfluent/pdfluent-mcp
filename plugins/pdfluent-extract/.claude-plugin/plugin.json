@@ -2,7 +2,7 @@
   "name": "pdfluent-extract",
   "displayName": "PDFluent Extract",
   "version": "0.1.0",
-  "description": "PDFluent Extract API as MCP tools: PDF to markdown, text, tables, chunks and structured data, plus search and document info. Documents are sent to api.pdfluent.com; calls are paid in prepaid credits.",
+  "description": "PDFluent Extract API as MCP tools: PDF to markdown, text, tables, chunks and structured data, plus search and document info. Documents are sent to api.pdfluent.com; calls are paid in prepaid credits. The ai_classify, ai_query, ai_summarize and extract_schema tools pass document content to a language model on Google Cloud Vertex AI, called by PDFluent (Innovation Trigger B.V.); the model writes the answer.",
   "author": {
     "name": "Innovation Trigger B.V.",
     "url": "https://pdfluent.com"

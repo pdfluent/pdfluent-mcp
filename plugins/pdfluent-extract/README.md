@@ -15,7 +15,11 @@ in the sibling plugin `pdfluent-pdf`, which uses the same API key.
 The files Claude sends to a tool are uploaded to `api.pdfluent.com` and
 processed there; the plugin runs no code on your computer and starts no local
 server. The PDFluent API processes documents in the EU by default (as of 16
-November 2026). <!-- B121 --> See the
+November 2026). <!-- B121 --> The `ai_classify`, `ai_query`,
+`ai_summarize` and `extract_schema` tools, and `max` quality for figures and
+tables, pass document content to a language model on Google Cloud Vertex AI, in
+`europe-west4` on the EU route. PDFluent (Innovation Trigger B.V.) calls that
+model; it writes the answer you get back. <!-- B121 --> See the
 [privacy policy](https://pdfluent.com/privacy/) for retention and regions.
 
 ## Setup
