@@ -361,19 +361,6 @@ plugin is not aimed at people under 18.
 </details>
 
 <details>
-<summary>Cursor plugin</summary>
-
-The repository is also a Cursor Marketplace plugin repository
-(`.cursor-plugin/marketplace.json`). It lists the same four plugins as the
-Claude marketplace: `pdfluent` (the local server, from the repository root) and
-`pdfluent-extract`, `pdfluent-pdf` and `pdfluent-hosted` (the hosted API, from
-`plugins/`). Each has its own `.cursor-plugin/plugin.json` that reuses the
-skills and icon already in its folder. The hosted plugins ask for your PDFluent
-API key as the `API_KEY` plugin variable and send it as the `x-api-key` header.
-
-</details>
-
-<details>
 <summary>Development</summary>
 
 ```bash
@@ -388,8 +375,9 @@ on the PDFs in `tests/fixtures`, and try to step outside the allowed roots.
 
 ## Licence
 
-The MCP server is MIT. See `LICENSE`. It depends on the PDFluent SDK, which is
-MIT from version 1.6.0; see [pdfluent.com/license](https://pdfluent.com/license).
+The MCP server is MIT. See `LICENSE`. It depends on the PDFluent SDK
+(`pdfluent`), which is MIT from 1.6.0; releases up to and including 1.5.x are
+AGPL-3.0 or commercial. See [pdfluent.com/license](https://pdfluent.com/license).
 It also depends on `mcp` (MIT).
 
 ## Privacy
