@@ -3,6 +3,11 @@
 ## Unreleased
 
 - Give every tool a title, as the Claude connectors directory and ChatGPT app review require.
+- Add Cursor Marketplace manifests (`.cursor-plugin/marketplace.json` and a
+  `.cursor-plugin/plugin.json` per plugin) for the local `pdfluent` plugin and
+  the hosted `pdfluent-extract`, `pdfluent-pdf` and `pdfluent-hosted` plugins.
+  They reuse the existing skills, icons and MCP server settings.
+- State the PDFluent SDK licence as MIT from version 1.6.0.
 
 ## 0.3.1
 
