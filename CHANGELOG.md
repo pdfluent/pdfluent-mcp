@@ -7,6 +7,10 @@
   `.cursor-plugin/plugin.json` per plugin) for the local `pdfluent` plugin and
   the hosted `pdfluent-extract`, `pdfluent-pdf` and `pdfluent-hosted` plugins.
   They reuse the existing skills, icons and MCP server settings.
+- Move the Cursor manifests of the hosted plugins from `plugins/<name>/` to
+  `cursor/<name>/`, with copies of the skills and icon, so the Claude plugin
+  folders hold only Claude files. The Claude plugin directory refused
+  `pdfluent-pdf` while it held a Cursor manifest.
 - State the PDFluent SDK licence as MIT from version 1.6.0.
 
 ## 0.3.1

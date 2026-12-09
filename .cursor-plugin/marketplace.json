@@ -15,17 +15,17 @@
     },
     {
       "name": "pdfluent-extract",
-      "source": "./plugins/pdfluent-extract",
+      "source": "./cursor/pdfluent-extract",
       "description": "PDFluent Extract API as MCP tools: PDF to markdown, text, tables and chunks, plus search and document info. Asks for your PDFluent API key; calls are paid in credits."
     },
     {
       "name": "pdfluent-pdf",
-      "source": "./plugins/pdfluent-pdf",
+      "source": "./cursor/pdfluent-pdf",
       "description": "PDFluent PDF API as MCP tools: merge, split, compress, redact, fill forms, convert, PDF/A and OCR. Asks for your PDFluent API key; calls are paid in credits."
     },
     {
       "name": "pdfluent-hosted",
-      "source": "./plugins/pdfluent-hosted",
+      "source": "./cursor/pdfluent-hosted",
       "description": "Both products in one plugin: the full PDFluent hosted tool set at /mcp. Kept for parity with existing installs; new installs should pick pdfluent-extract or pdfluent-pdf."
     }
   ]

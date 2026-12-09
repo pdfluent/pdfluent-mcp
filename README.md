@@ -367,8 +367,11 @@ The repository is also a Cursor Marketplace plugin repository
 (`.cursor-plugin/marketplace.json`). It lists the same four plugins as the
 Claude marketplace: `pdfluent` (the local server, from the repository root) and
 `pdfluent-extract`, `pdfluent-pdf` and `pdfluent-hosted` (the hosted API, from
-`plugins/`). Each has its own `.cursor-plugin/plugin.json` that reuses the
-skills and icon already in its folder. The hosted plugins ask for your PDFluent
+`cursor/`). Each hosted plugin has its own folder under `cursor/` with a
+`.cursor-plugin/plugin.json` and copies of the skills and icon from
+`plugins/`, because the Claude plugin directory refuses a plugin folder that
+also holds another tool's manifest. A test keeps the copies identical. The
+hosted plugins ask for your PDFluent
 API key as the `API_KEY` plugin variable and send it as the `x-api-key` header.
 
 </details>
