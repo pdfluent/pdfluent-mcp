@@ -375,8 +375,9 @@ on the PDFs in `tests/fixtures`, and try to step outside the allowed roots.
 
 ## Licence
 
-The MCP server is MIT. See `LICENSE`. It depends on the PDFluent SDK, which is
-AGPL-3.0 or commercial; see [pdfluent.com/license](https://pdfluent.com/license).
+The MCP server is MIT. See `LICENSE`. It depends on the PDFluent SDK
+(`pdfluent`), which is MIT from 1.6.0; releases up to and including 1.5.x are
+AGPL-3.0 or commercial. See [pdfluent.com/license](https://pdfluent.com/license).
 It also depends on `mcp` (MIT).
 
 ## Privacy
