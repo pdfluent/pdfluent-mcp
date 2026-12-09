@@ -10,7 +10,7 @@
   "repository": "https://github.com/pdfluent/pdfluent-mcp",
   "license": "MIT",
   "keywords": ["pdf", "mcp", "extraction", "tables", "markdown", "hosted"],
-  "logo": ".claude-plugin/icon.png",
+  "logo": "icon.png",
   "skills": "./skills",
   "variables": {
     "type": "object",
