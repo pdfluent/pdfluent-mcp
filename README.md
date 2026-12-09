@@ -361,6 +361,19 @@ plugin is not aimed at people under 18.
 </details>
 
 <details>
+<summary>Cursor plugin</summary>
+
+The repository is also a Cursor Marketplace plugin repository
+(`.cursor-plugin/marketplace.json`). It lists the same four plugins as the
+Claude marketplace: `pdfluent` (the local server, from the repository root) and
+`pdfluent-extract`, `pdfluent-pdf` and `pdfluent-hosted` (the hosted API, from
+`plugins/`). Each has its own `.cursor-plugin/plugin.json` that reuses the
+skills and icon already in its folder. The hosted plugins ask for your PDFluent
+API key as the `API_KEY` plugin variable and send it as the `x-api-key` header.
+
+</details>
+
+<details>
 <summary>Development</summary>
 
 ```bash
