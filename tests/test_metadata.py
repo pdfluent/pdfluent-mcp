@@ -27,6 +27,11 @@ def test_versions_agree():
     open_plugins = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
     assert open_plugins["mcpServers"]["pdfluent"] == plugin["mcpServers"]["pdfluent"]
     assert plugin["skills"] == "./skills" and (ROOT / "skills/pdfluent/SKILL.md").is_file()
+    # The Cursor Marketplace manifest pins the same server and reuses the same skills.
+    cursor = json.loads((ROOT / ".cursor-plugin/plugin.json").read_text(encoding="utf-8"))
+    assert cursor["version"] == version
+    assert cursor["mcpServers"]["pdfluent"] == plugin["mcpServers"]["pdfluent"]
+    assert cursor["skills"] == plugin["skills"]
     assert f"## {version}" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 
 

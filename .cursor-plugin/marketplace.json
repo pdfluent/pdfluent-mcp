@@ -1,0 +1,32 @@
+{
+  "name": "pdfluent",
+  "owner": {
+    "name": "Innovation Trigger B.V."
+  },
+  "metadata": {
+    "description": "PDFluent plugins for Cursor: read, search and fill local PDFs, or call the hosted Extract and PDF APIs.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "pdfluent",
+      "source": "./",
+      "description": "Read, search and fill local PDFs as markdown, text, tables and form fields. Runs on your machine; your documents are never uploaded."
+    },
+    {
+      "name": "pdfluent-extract",
+      "source": "./plugins/pdfluent-extract",
+      "description": "PDFluent Extract API as MCP tools: PDF to markdown, text, tables and chunks, plus search and document info. Asks for your PDFluent API key; calls are paid in credits."
+    },
+    {
+      "name": "pdfluent-pdf",
+      "source": "./plugins/pdfluent-pdf",
+      "description": "PDFluent PDF API as MCP tools: merge, split, compress, redact, fill forms, convert, PDF/A and OCR. Asks for your PDFluent API key; calls are paid in credits."
+    },
+    {
+      "name": "pdfluent-hosted",
+      "source": "./plugins/pdfluent-hosted",
+      "description": "Both products in one plugin: the full PDFluent hosted tool set at /mcp. Kept for parity with existing installs; new installs should pick pdfluent-extract or pdfluent-pdf."
+    }
+  ]
+}
