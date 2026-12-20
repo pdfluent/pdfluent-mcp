@@ -262,8 +262,7 @@ Send the key in the `x-api-key` header.
 | Cursor | [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=pdfluent-hosted&config=eyJ1cmwiOiJodHRwczovL2FwaS5wZGZsdWVudC5jb20vbWNwIiwiaGVhZGVycyI6eyJ4LWFwaS1rZXkiOiJZT1VSX0FQSV9LRVkifX0=), then replace `YOUR_API_KEY` |
 | VS Code | [Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=pdfluent-hosted&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.pdfluent.com%2Fmcp%22%2C%22headers%22%3A%7B%22x-api-key%22%3A%22YOUR_API_KEY%22%7D%7D), then replace `YOUR_API_KEY` |
 | Claude Code | `claude mcp add --transport http pdfluent-hosted https://api.pdfluent.com/mcp --header "x-api-key: YOUR_API_KEY"`, then replace `YOUR_API_KEY` |
-| Claude Code (plugin, with the skill) | `claude plugin marketplace add pdfluent/pdfluent-mcp`, then `claude plugin install pdfluent-hosted@pdfluent`; Claude Code asks for your API key |
-| Claude Code (one product only) | `claude plugin install pdfluent-extract@pdfluent` (server `https://api.pdfluent.com/mcp/extract`) or `claude plugin install pdfluent-pdf@pdfluent` (server `https://api.pdfluent.com/mcp/pdf`) |
+| Claude Code (plugin per product, with the skill) | `claude plugin marketplace add pdfluent/pdfluent-mcp`, then `claude plugin install pdfluent-extract@pdfluent` (server `https://api.pdfluent.com/mcp/extract`) or `claude plugin install pdfluent-pdf@pdfluent` (server `https://api.pdfluent.com/mcp/pdf`) |
 
 Other clients: add a remote server with the URL above and the header
 `x-api-key: <your key>`. `Authorization: Bearer <your key>` works as well.
@@ -347,9 +346,11 @@ bundles the `pdfluent` skill from `skills/` and starts the local MCP server with
 package and nothing else. A local MCP server loads in Claude Code and in
 Cowork sessions on your computer; chat on claude.ai ignores it.
 
-The `pdfluent-hosted` plugin in `plugins/pdfluent-hosted` is separate: it
-connects Claude Code to the hosted server and sends the document to
-`api.pdfluent.com`. It asks for the key when you enable it and stores it as a sensitive setting.
+The `pdfluent-extract` and `pdfluent-pdf` plugins in `plugins/` are separate:
+each connects Claude to one hosted product endpoint and sends the document to
+`api.pdfluent.com`. `pdfluent-pdf` signs in to your PDFluent account with
+OAuth; `pdfluent-extract` asks for the key when you enable it and stores it as
+a sensitive setting.
 
 What the plugin does with data: the server reads PDFs only inside the
 directories you allow, and writes only the new file that `fill_form` creates
@@ -364,13 +365,14 @@ plugin is not aimed at people under 18.
 <summary>Cursor plugin</summary>
 
 The repository is also a Cursor Marketplace plugin repository
-(`.cursor-plugin/marketplace.json`). It lists the same four plugins as the
-Claude marketplace: `pdfluent` (the local server, from the repository root) and
-`pdfluent-extract`, `pdfluent-pdf` and `pdfluent-hosted` (the hosted API, from
-`cursor/`). Each hosted plugin has its own folder under `cursor/` with a
-`.cursor-plugin/plugin.json` and copies of the skills and icon from
-`plugins/`, because the Claude plugin directory refuses a plugin folder that
-also holds another tool's manifest. A test keeps the copies identical. The
+(`.cursor-plugin/marketplace.json`). It lists four plugins: `pdfluent` (the
+local server, from the repository root) and `pdfluent-extract`, `pdfluent-pdf`
+and `pdfluent-hosted` (the hosted API, from `cursor/`). Each hosted plugin has
+its own folder under `cursor/` with a `.cursor-plugin/plugin.json`. The
+`pdfluent-extract` and `pdfluent-pdf` folders hold copies of the skills and icon
+from `plugins/`, because the Claude plugin directory refuses a plugin folder
+that also holds another tool's manifest; a test keeps the copies identical.
+`pdfluent-hosted` exists for Cursor only. The
 hosted plugins ask for your PDFluent
 API key as the `API_KEY` plugin variable and send it as the `x-api-key` header.
 

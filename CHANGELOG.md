@@ -18,6 +18,10 @@
   setup lives at https://pdfluent.com/docs/api/mcp/. The Claude plugin
   directory's automated review refused both for that text. `pdfluent-extract`
   is unchanged.
+- Drop the `pdfluent-hosted` Claude plugin (`plugins/pdfluent-hosted` and its
+  entry in `.claude-plugin/marketplace.json`). The hosted API is offered to
+  Claude as two plugins, one per product: `pdfluent-extract` and
+  `pdfluent-pdf`. The Cursor variant in `cursor/pdfluent-hosted` stays for now.
 
 ## 0.3.1
 

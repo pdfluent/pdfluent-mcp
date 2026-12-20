@@ -1,4 +1,4 @@
-"""The plugin folders submitted to the Claude directory (plugins/pdfluent-hosted, -extract and -pdf).
+"""The plugin folders submitted to the Claude directory (plugins/pdfluent-extract and -pdf).
 
 The directory refuses a local MCP server from an unverified publisher, a secret in a header,
 and files it cannot inspect. These tests pin what the folder may hold; the local server and its
@@ -12,16 +12,15 @@ import re
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-# name -> the one MCP endpoint its server points at. The hosted bundle stays for existing installs (full tool set).
+# name -> the one MCP endpoint its server points at. One Claude plugin per hosted product.
 URLS = {
-    "pdfluent-hosted": "https://api.pdfluent.com/mcp",
     "pdfluent-extract": "https://api.pdfluent.com/mcp/extract",
     "pdfluent-pdf": "https://api.pdfluent.com/mcp/pdf",
 }
 TEXT_SUFFIXES = {".json", ".md", ".txt", ""}
 LAUNCHERS = re.compile(r"\b(npx|bunx|pnpm|yarn|uvx|pipx|uv|python3?|node|bash|sh)\b")
 # The bundles that sign in with OAuth and carry no key setting; Extract still takes the key as a header.
-OAUTH_BUNDLES = {"pdfluent-hosted", "pdfluent-pdf"}
+OAUTH_BUNDLES = {"pdfluent-pdf"}
 REFUSED_WORDS = re.compile(
     r"\binstall\w*|\bdownload\w*|\bsetup\b|\bsettings?\b|\bconfig\w*|\$\{?[A-Za-z_]"
     r"|\b(npm|npx|pnpm|yarn|bunx?|pipx?|uvx?|brew|cargo|apt(-get)?|curl|wget|docker|claude plugin|claude mcp)\b"
@@ -129,11 +128,14 @@ def test_the_encrypted_fixture_stays_out_of_the_bundle_and_the_local_server_stay
     assert (ROOT / "pdfluent_mcp/server.py").is_file() and not (bundle / "pdfluent_mcp").exists()
 
 
-def test_the_marketplace_lists_all_three_bundles_at_their_folders():
+def test_the_marketplace_lists_both_bundles_at_their_folders_and_no_other():
     market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
     sources = {p["name"]: p["source"] for p in market["plugins"]}
     for name in URLS:
         assert sources[name] == f"./plugins/{name}"
+    in_plugins = {name for name, source in sources.items() if source.startswith("./plugins/")}
+    assert in_plugins == set(URLS)
+    assert sorted(p.name for p in (ROOT / "plugins").iterdir()) == sorted(URLS)
     for entry in market["plugins"]:
         if entry["name"] in URLS:
             assert entry["description"] and "\u2014" not in entry["description"]
@@ -144,7 +146,7 @@ def test_the_manifest_names_match_their_folder_and_the_skill_they_ship(bundle):
     assert manifest["name"] == bundle.name
     skill = (bundle / "skills" / bundle.name / "SKILL.md").read_text(encoding="utf-8")
     assert skill.startswith(f"---\nname: {bundle.name}\n")
-    assert URLS[bundle.name] in skill or bundle.name == "pdfluent-hosted"
+    assert URLS[bundle.name] in skill
 
 
 def test_no_text_file_uses_an_em_dash(bundle):
