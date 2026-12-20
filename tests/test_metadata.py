@@ -35,7 +35,9 @@ def test_versions_agree():
     assert f"## {version}" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 
 
-HOSTED_PLUGINS = ("pdfluent-extract", "pdfluent-pdf", "pdfluent-hosted")
+# The hosted plugins with both a Claude folder under plugins/ and a Cursor folder under cursor/.
+# cursor/pdfluent-hosted has no Claude counterpart since the Claude plugin was dropped.
+HOSTED_PLUGINS = ("pdfluent-extract", "pdfluent-pdf")
 
 
 def test_hosted_cursor_plugins_live_outside_the_claude_plugin_folders():
