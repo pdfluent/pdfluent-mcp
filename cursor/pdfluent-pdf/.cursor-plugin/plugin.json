@@ -1,7 +1,7 @@
 {
   "name": "pdfluent-pdf",
   "displayName": "PDFluent PDF",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "PDFluent PDF API as MCP tools: merge, split, compress, redact, fill forms, convert, PDF/A, OCR and barcodes. Documents are sent to api.pdfluent.com; calls are paid in prepaid credits.",
   "author": {
     "name": "Innovation Trigger B.V."

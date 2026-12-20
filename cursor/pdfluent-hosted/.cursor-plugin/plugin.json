@@ -1,7 +1,7 @@
 {
   "name": "pdfluent-hosted",
   "displayName": "PDFluent (hosted)",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "PDFluent Extract API and PDFluent PDF API as MCP tools, on one key and one credit balance: PDF to markdown, tables and chunks, plus convert, merge, split, compress, redact, forms, PDF/A, OCR and barcodes. Documents are sent to api.pdfluent.com; calls are paid in prepaid credits.",
   "author": {
     "name": "Innovation Trigger B.V."

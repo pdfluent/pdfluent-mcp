@@ -2,10 +2,7 @@
   "mcpServers": {
     "pdfluent-pdf": {
       "type": "http",
-      "url": "https://api.pdfluent.com/mcp/pdf",
-      "headers": {
-        "x-api-key": "${user_config.api_key}"
-      }
+      "url": "https://api.pdfluent.com/mcp/pdf"
     }
   }
 }

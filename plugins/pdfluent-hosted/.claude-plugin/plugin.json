@@ -1,7 +1,7 @@
 {
   "name": "pdfluent-hosted",
   "displayName": "PDFluent (hosted)",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "PDFluent Extract API and PDFluent PDF API as MCP tools, on one key and one credit balance: PDF to markdown, tables and chunks, plus convert, merge, split, compress, redact, forms, PDF/A, OCR and barcodes. Documents are sent to api.pdfluent.com; calls are paid in prepaid credits.",
   "author": {
     "name": "Innovation Trigger B.V.",
@@ -20,15 +20,6 @@
   ],
   "skills": "./skills",
   "privacyPolicyUrl": "https://pdfluent.com/privacy/",
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "PDFluent API key",
-      "description": "Create a key in the PDFluent console at pdfluent.com. It is sent to api.pdfluent.com as the x-api-key header and stored in your system keychain.",
-      "sensitive": true,
-      "required": true
-    }
-  },
   "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://pdfluent.com/support/",
   "documentationUrl": "https://pdfluent.com/docs/api/",
