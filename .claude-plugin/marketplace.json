@@ -43,7 +43,7 @@
     {
       "name": "pdfluent-pdf",
       "source": "./plugins/pdfluent-pdf",
-      "description": "PDFluent PDF API as MCP tools: merge, split, compress, redact, fill forms, convert, PDF/A and OCR. Asks for your PDFluent API key; calls are paid in credits.",
+      "description": "PDFluent PDF API as MCP tools: merge, split, compress, redact, fill forms, convert, PDF/A and OCR. Signs in to your PDFluent account; calls are paid in credits.",
       "homepage": "https://pdfluent.com/docs/api/mcp/",
       "repository": "https://github.com/pdfluent/pdfluent-mcp",
       "license": "MIT",
@@ -61,7 +61,7 @@
     {
       "name": "pdfluent-hosted",
       "source": "./plugins/pdfluent-hosted",
-      "description": "Both products in one plugin: the full PDFluent hosted tool set at /mcp. Kept so existing installs keep working; new installs should pick pdfluent-extract or pdfluent-pdf.",
+      "description": "Both products in one plugin: the full PDFluent hosted tool set at /mcp. Kept for existing users; new users should pick pdfluent-extract or pdfluent-pdf.",
       "homepage": "https://pdfluent.com/docs/api/mcp/",
       "repository": "https://github.com/pdfluent/pdfluent-mcp",
       "license": "MIT",

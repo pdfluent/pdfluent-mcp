@@ -20,6 +20,14 @@ URLS = {
 }
 TEXT_SUFFIXES = {".json", ".md", ".txt", ""}
 LAUNCHERS = re.compile(r"\b(npx|bunx|pnpm|yarn|uvx|pipx|uv|python3?|node|bash|sh)\b")
+# The bundles that sign in with OAuth and carry no key setting; Extract still takes the key as a header.
+OAUTH_BUNDLES = {"pdfluent-hosted", "pdfluent-pdf"}
+REFUSED_WORDS = re.compile(
+    r"\binstall\w*|\bdownload\w*|\bsetup\b|\bsettings?\b|\bconfig\w*|\$\{?[A-Za-z_]"
+    r"|\b(npm|npx|pnpm|yarn|bunx?|pipx?|uvx?|brew|cargo|apt(-get)?|curl|wget|docker|claude plugin|claude mcp)\b"
+    r"|\.mcp\.json|\.env\b|credentials\.json|settings(\.local)?\.json",
+    re.I,
+)
 
 
 def _files(bundle):
@@ -50,11 +58,28 @@ def test_the_only_server_is_the_remote_https_endpoint(bundle):
     assert "mcpServers" not in _manifest(bundle), ".mcp.json loads on its own; declaring it twice loads it twice"
 
 
-def test_the_key_comes_from_a_sensitive_user_setting_and_nowhere_else(bundle):
+def test_the_credential_is_oauth_or_a_sensitive_user_setting_and_nowhere_else(bundle):
+    server = _servers(bundle)[bundle.name]
+    if bundle.name in OAUTH_BUNDLES:
+        # The endpoint answers 401 with a resource_metadata challenge and the client signs in with OAuth.
+        assert "headers" not in server and "userConfig" not in _manifest(bundle)
+        return
     option = _manifest(bundle)["userConfig"]["api_key"]
     assert option["sensitive"] is True and option["required"] is True
-    headers = _servers(bundle)[bundle.name]["headers"]
-    assert headers == {"x-api-key": "${user_config.api_key}"}
+    assert server["headers"] == {"x-api-key": "${user_config.api_key}"}
+
+
+def test_no_text_names_what_the_directory_review_refuses(bundle):
+    # The directory review matches words: install steps, shell and package-manager commands,
+    # shell variables and the names of settings or credentials files. Extract is live with its
+    # current text and changes only when it next needs a release.
+    if bundle.name not in OAUTH_BUNDLES:
+        pytest.skip("checked from the next Extract release on")
+    for path in _files(bundle):
+        if path.suffix == ".png" or path.name == "LICENSE":
+            continue
+        text = path.read_text(encoding="utf-8")
+        assert not REFUSED_WORDS.search(text), f"{path}: {REFUSED_WORDS.search(text).group(0)!r}"
 
 
 def test_no_file_holds_a_real_looking_key_or_reads_one_from_the_environment(bundle):
@@ -88,7 +113,7 @@ def test_readme_licence_and_icon_the_validator_requires(bundle):
     readme = (bundle / "README.md").read_text(encoding="utf-8")
     prose = re.sub(r"```.*?```", "", readme, flags=re.S)
     assert len(prose.split()) >= 40
-    assert "YOUR_API_KEY" in readme
+    assert ("https://pdfluent.com/docs/api/mcp/" if bundle.name in OAUTH_BUNDLES else "YOUR_API_KEY") in readme
     assert (bundle / "LICENSE").read_text(encoding="utf-8") == (ROOT / "LICENSE").read_text(encoding="utf-8")
     icon = bundle / _manifest(bundle)["icon"]
     data = icon.read_bytes()

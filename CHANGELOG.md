@@ -12,6 +12,12 @@
   folders hold only Claude files. The Claude plugin directory refused
   `pdfluent-pdf` while it held a Cursor manifest.
 - State the PDFluent SDK licence as MIT from version 1.6.0.
+- `pdfluent-pdf` 0.1.1 and `pdfluent-hosted` 0.2.1 sign in with OAuth on the
+  remote endpoint instead of asking for an API key, and their README, skill and
+  manifest text no longer names setup steps, commands or configuration files;
+  setup lives at https://pdfluent.com/docs/api/mcp/. The Claude plugin
+  directory's automated review refused both for that text. `pdfluent-extract`
+  is unchanged.
 
 ## 0.3.1
 
